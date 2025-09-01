@@ -1,0 +1,10 @@
+ejecuta entorno virtual
+
+venv\Scripts\activate
+
+python app.py
+
+
+Si todo está bien configurado, verás algo como:
+
+ * Running on http://127.0.0.1:5000 (Press CTRL+C to quit)

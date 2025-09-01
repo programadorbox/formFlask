@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Contacto</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <h1>Formulario de Contacto</h1>
+
+  <form method="POST" class="card p-4 shadow-sm bg-white">
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Asunto</label>
+      <input type="text" name="asunto" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Mensaje</label>
+      <textarea name="mensaje" rows="4" class="form-control" required></textarea>
+    </div>
+    <button class="btn btn-primary">Enviar mensaje</button>
+  </form>
+
+  <hr class="my-4">
+
+  <h2 class="h5">Últimos Mensajes</h2>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Asunto</th>
+          <th>Mensaje</th>
+          <th>IP</th>
+          <th>User Agent</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for n, e, a, m, ip, ua, f in mensajes %}
+        <tr>
+          <td>{{ n }}</td>
+          <td>{{ e }}</td>
+          <td>{{ a }}</td>
+          <td>{{ m }}</td>
+          <td>{{ ip }}</td>
+          <td>{{ ua }}</td>
+          <td>{{ f }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-muted">No hay mensajes aún.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
